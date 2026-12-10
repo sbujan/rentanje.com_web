@@ -14,10 +14,13 @@ export const CATEGORY_SHOWCASE_PRODUCT_IDS: Record<string, string[]> = {
     "34eae4aa-b521-4b8c-a701-7d825219c01f", // dji-mini-2-dron-fly-more-najam
     "6a8d2c0d-7466-410d-8f4e-779021cf6b67", // insta360-x5-360-kamera-najam
   ],
+  // GoPro is also listed in this category (src/lib/category-extras.ts); its
+  // photo here tells visitors they will find the cameras inside. Hero 10, so
+  // the box does not repeat the Hero 13 photo of "Kamere i dronovi".
   "audio-video-oprema": [
     "8bf63234-375e-41f5-8f7d-d9421620fe5c", // jbl-partybox-stage-320-prijenosni-party-zvucnik-s-kotacima
+    "dd891356-359f-480f-9601-fd612fe41247", // gopro-hero-10-black-kamera-najam
     "aa60bbe0-242d-4cf8-b82d-17610675f16a", // epson-eb-fh52-profesionalni-projektor-najam
-    "f6abe189-594a-4836-8a9f-b057dbd31c85", // jbl-bezicni-mikrofoni-par-najam
   ],
   "igre-na-otvorenom": [
     "1b0dd6c2-78e3-41c9-b6f6-e9ef3245a376", // cornhole-igra-najam
@@ -60,7 +63,7 @@ interface ShowcaseCandidate {
 /**
  * Up to `max` products with a photo for a category box: configured picks
  * first (in config order), then featured ones, then the rest in the given
- * order. `products` are the category's active products.
+ * order. `products` are the active products the category lists, its extras included.
  */
 export function pickShowcaseProducts<T extends ShowcaseCandidate>(
   categorySlug: string,

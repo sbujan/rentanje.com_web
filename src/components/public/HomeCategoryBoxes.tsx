@@ -20,7 +20,7 @@ export interface HomeCategory {
 /** Short "what's inside" line per category slug. */
 const CATEGORY_HINT: Record<string, string> = {
   "kamere-i-dronovi": "GoPro, DJI, Insta360, dronovi",
-  "audio-video-oprema": "Zvučnici, mikrofoni, projektori",
+  "audio-video-oprema": "Zvučnici, projektori, GoPro kamere",
   "igre-na-otvorenom": "Cornhole, Jenga, beer pong",
   "aparati-za-hranu-i-pice": "Kokice, ledomat, točionik",
   "oprema-za-evente": "Stolovi, paviljon, grijalica",

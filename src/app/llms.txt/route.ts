@@ -1,5 +1,6 @@
 import { createPublicClient } from "@/lib/supabase/server";
 import { LANDING_PAGES } from "@/lib/landing-pages";
+import { effectiveDailyRate } from "@/lib/pricing";
 
 export const revalidate = 3600;
 
@@ -9,10 +10,28 @@ export async function GET() {
   // Cookie-free anon client so `revalidate` actually applies (cookies() would
   // force this route dynamic). Categories have a public read RLS policy.
   const supabase = createPublicClient();
-  const { data: categories } = await supabase
-    .from("categories")
-    .select("slug, name, seo_description")
-    .order("name");
+  const [{ data: categories }, { data: products }] = await Promise.all([
+    supabase.from("categories").select("slug, name, seo_description").order("name"),
+    supabase
+      .from("products")
+      .select("slug, name, short_desc, price_per_day, price_per_3days, price_per_7days, min_rental_days")
+      .eq("is_active", true)
+      .order("name"),
+  ]);
+
+  // One line per product with its starting price: what an AI assistant needs
+  // to answer "najam X u Zagrebu" and link the right page.
+  const productLines = (products ?? [])
+    .map((p) => {
+      const rate = effectiveDailyRate(p);
+      const price =
+        p.min_rental_days > 1 && p.price_per_3days != null
+          ? `${p.price_per_3days} € za 3 dana`
+          : `od ${rate} €/dan`;
+      const desc = p.short_desc?.trim().replace(/\s+/g, " ");
+      return `- [${p.name}](${BASE}/najam/${p.slug}): ${price}${desc ? `. ${desc}` : ""}`;
+    })
+    .join("\n");
 
   const categoryLines = (categories ?? [])
     .map((c) => {
@@ -46,6 +65,12 @@ ${hubLines}
 ## Categories
 
 ${categoryLines}
+
+## Products
+
+All prices in EUR, rental in Zagreb with pickup at Naserov trg 4 or delivery in Zagreb and surroundings.
+
+${productLines}
 
 ## Information
 

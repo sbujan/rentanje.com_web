@@ -77,6 +77,8 @@ const DJI_MINI_2 = "34eae4aa-b521-4b8c-a701-7d825219c01f"; // dji-mini-2-dron-fl
 const DJI_NEO = "f188072d-4881-4396-88b6-a9927602921d"; // dji-neo-motion-fly-more-combo-najam
 const DJI_POWER_1000 = "5cb9619b-bca7-4037-b2f5-f3e15cb55555"; // dji-power-1000-mini-stanica-napajanje-powerbank-najam
 const KARCHER_PUZZI = "bb36f85a-4f87-4981-9074-ae9ba57e4ce8"; // karcher-puzzi-mokro-suhi-usisavac-najam
+const MICROSD_256 = "a75ef1b0-bb3c-46e7-a1d7-94618f597729"; // microsd-kartica-sandisk-extreme-256gb-najam
+const SUCTION_MOUNT_ACTION = "9935cfe3-6445-4c8a-a51c-fde3c3d92822"; // smallrig-vakuumski-nosac-akcijske-kamere-najam
 
 const DELIVERY_ANSWER =
   "Da. Dostavljamo na području Zagreba i okolice, a cijena dostave navedena je uz svaki proizvod. Izvan Zagreba cijena dostave je na upit. Opremu možete i osobno preuzeti u Zagrebu.";
@@ -90,7 +92,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       "Iznajmite GoPro Hero 13 Black ili Hero 10 Black u Zagrebu od {cijena} €/dan. Vodootporne do 10 m, 5.3K video, preuzimanje ili dostava po Zagrebu.",
     intro:
       "GoPro Hero 13 Black i GoPro Hero 10 Black za more, skijanje, sport i putovanja. Usporedite modele, odaberite datume i rezervirajte online.",
-    productIds: [GOPRO_13, GOPRO_10, DJI_ACTION_5, INSTA_X5, INSTA_GO3],
+    // Accessories at the end; like every hub product they show once active.
+    productIds: [GOPRO_13, GOPRO_10, DJI_ACTION_5, INSTA_X5, INSTA_GO3, MICROSD_256, SUCTION_MOUNT_ACTION],
     brandProductIds: [GOPRO_13, GOPRO_10],
     parentCategorySlug: "kamere-i-dronovi",
     navLabel: "Najam GoPro kamera",
@@ -434,6 +437,22 @@ export function getLandingPage(slug: string): LandingPageConfig | undefined {
 
 export function landingPagesForCategory(categorySlug: string): LandingPageConfig[] {
   return LANDING_PAGES.filter((p) => p.parentCategorySlug === categorySlug);
+}
+
+/**
+ * Brand pages to link from a category page: the hubs whose breadcrumb parent
+ * is the category, then every hub with one of its brand products in the list
+ * (e.g. GoPro on "Audio i video oprema", DJI Power on "Kamp i outdoor").
+ * Brand pages are extra entry points; a visitor browsing a category must be
+ * able to reach them from every category the brand's products appear in.
+ */
+export function landingPagesForCategoryListing(categorySlug: string, listedProductIds: string[]): LandingPageConfig[] {
+  const listed = new Set(listedProductIds);
+  const parented = landingPagesForCategory(categorySlug);
+  const byProducts = LANDING_PAGES.filter(
+    (l) => !parented.includes(l) && l.brandProductIds.some((id) => listed.has(id))
+  );
+  return [...parented, ...byProducts];
 }
 
 /** Hubs on which this product is one of the brand's own products. */

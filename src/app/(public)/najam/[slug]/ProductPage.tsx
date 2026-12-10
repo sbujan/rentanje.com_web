@@ -62,6 +62,17 @@ function buildProductSchema(product: Product) {
       // Lowest effective daily rate — price_per_day can be null (3/7-day-only
       // products), which would otherwise serialize as the string "null".
       price: String(effectiveDailyRate(product)),
+      // It is a rental, priced per day: say so, for Google and AI assistants.
+      businessFunction: "http://purl.org/goodrelations/v1#LeaseOut",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: String(effectiveDailyRate(product)),
+        priceCurrency: "EUR",
+        unitCode: "DAY",
+        unitText: "dan",
+      },
+      areaServed: { "@type": "City", name: "Zagreb" },
+      seller: { "@type": "Organization", name: "Rentanje.com", url: "https://rentanje.com" },
       priceValidUntil: priceValidUntil.toISOString().slice(0, 10),
       itemCondition: "https://schema.org/UsedCondition",
       availability: product.is_available

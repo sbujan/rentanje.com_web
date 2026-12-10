@@ -18,6 +18,8 @@ import ImageUpload from "@/components/admin/ImageUpload";
 import FaqEditor, { type FaqItem } from "@/components/admin/FaqEditor";
 import type { Database } from "@/types/database";
 import { saveProduct } from "./actions";
+import { CATEGORY_EXTRAS } from "@/lib/category-extras";
+import { LANDING_PAGES } from "@/lib/landing-pages";
 
 type Product = Database["public"]["Tables"]["products"]["Row"];
 type Category = Database["public"]["Tables"]["categories"]["Row"];
@@ -247,6 +249,7 @@ export default function ProductForm({
               ))}
             </SelectContent>
           </Select>
+          {product && <AlsoShownIn productId={product.id} categories={categories} />}
         </div>
 
         <div className="space-y-1.5">
@@ -860,5 +863,25 @@ export default function ProductForm({
         </Button>
       </div>
     </form>
+  );
+}
+
+/**
+ * Where else this product is listed besides its main category: extra
+ * categories (src/lib/category-extras.ts) and brand pages
+ * (src/lib/landing-pages.ts). Both live in code, so the owner cannot change
+ * them here, but should see them.
+ */
+function AlsoShownIn({ productId, categories }: { productId: string; categories: Category[] }) {
+  const extraCategories = Object.entries(CATEGORY_EXTRAS)
+    .filter(([, extras]) => extras.ids.includes(productId))
+    .map(([slug]) => categories.find((c) => c.slug === slug)?.name ?? slug);
+  const brandPages = LANDING_PAGES.filter((l) => l.productIds.includes(productId)).map((l) => l.navLabel);
+  if (extraCategories.length === 0 && brandPages.length === 0) return null;
+  return (
+    <p className="text-xs text-brand-muted">
+      {extraCategories.length > 0 && <>Prikazuje se i u kategoriji: {extraCategories.join(", ")}. </>}
+      {brandPages.length > 0 && <>Na stranici brenda: {brandPages.join(", ")}.</>}
+    </p>
   );
 }

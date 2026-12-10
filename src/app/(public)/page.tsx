@@ -10,7 +10,7 @@ import HomeCategoryBoxes, { type HomeCategory } from "@/components/public/HomeCa
 import HomeBrandBoxes, { type HomeBrand } from "@/components/public/HomeBrandBoxes";
 import HomeCTAContact from "@/components/public/HomeCTAContact";
 import { getLandingPage } from "@/lib/landing-pages";
-import { extraProductIdsForCategory, withExtraProducts } from "@/lib/category-extras";
+import { extraProductIdsForCategory, extrasInsertAt, withExtraProducts } from "@/lib/category-extras";
 import { pickShowcaseProducts } from "@/lib/category-showcase";
 import { Star, ArrowRight, Zap, Truck, BadgeCent } from "lucide-react";
 
@@ -152,7 +152,12 @@ export default async function HomePage() {
       const extras = extraIds.map((id) => productById.get(id)).filter((p): p is ProductWithCategory => Boolean(p));
       return {
         category: c,
-        products: withExtraProducts(products.filter((p) => p.category_id === c.id), extras, extraIds),
+        products: withExtraProducts(
+          products.filter((p) => p.category_id === c.id),
+          extras,
+          extraIds,
+          extrasInsertAt(c.slug)
+        ),
       };
     })
     .filter((g) => g.products.length > 0);
@@ -161,12 +166,9 @@ export default async function HomePage() {
     name: g.category.name,
     color: g.category.color,
     productCount: g.products.length,
-    // Real product photos instead of an icon. Chosen from the category's own
-    // products, so GoPro (an extra under audio-video) does not front two boxes.
-    images: pickShowcaseProducts(
-      g.category.slug,
-      g.products.filter((p) => p.category_id === g.category.id)
-    ).map((p) => ({ src: p.hero_image_url as string, alt: p.hero_image_alt?.trim() || `${p.name}, najam u Zagrebu` })),
+    // Real product photos instead of an icon, from everything the category
+    // lists (extras included: GoPro shows in the audio-video box too).
+    images: pickShowcaseProducts(g.category.slug, g.products).map((p) => ({ src: p.hero_image_url as string, alt: p.hero_image_alt?.trim() || `${p.name}, najam u Zagrebu` })),
   }));
 
   const brands: HomeBrand[] = HOME_BRAND_SLUGS.flatMap((slug) => {

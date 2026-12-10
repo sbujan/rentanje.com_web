@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { createPublicClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { cleanSeoTitle, fillPrice, productTitleField } from "@/lib/seo";
-import { extraProductIdsForCategory, withExtraProducts } from "@/lib/category-extras";
+import { extraProductIdsForCategory, extrasInsertAt, withExtraProducts } from "@/lib/category-extras";
 import { effectiveDailyRate } from "@/lib/pricing";
 import { getCategoryImageUrl } from "@/lib/category-images";
 import { pickNeighbors } from "@/lib/related";
@@ -11,7 +11,7 @@ import {
   FALLBACK_CATEGORY_SLUGS,
   LANDING_PAGES,
   getLandingPage,
-  landingPagesForCategory,
+  landingPagesForCategoryListing,
   landingPagesForProduct,
   type LandingPageConfig,
 } from "@/lib/landing-pages";
@@ -260,11 +260,21 @@ export default async function NajamSlugPage({ params }: Props) {
       extras = (data ?? []) as unknown as ProductWithCategory[];
     }
 
+    const listed = withExtraProducts(
+      (products ?? []) as unknown as ProductWithCategory[],
+      extras,
+      extraIds,
+      extrasInsertAt(category.slug)
+    );
+
     return (
       <CategoryPage
         category={category}
-        products={withExtraProducts((products ?? []) as unknown as ProductWithCategory[], extras, extraIds)}
-        landings={landingPagesForCategory(category.slug)}
+        products={listed}
+        landings={landingPagesForCategoryListing(
+          category.slug,
+          listed.map((p) => p.id)
+        )}
       />
     );
   }
