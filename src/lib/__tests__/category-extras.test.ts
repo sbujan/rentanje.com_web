@@ -7,9 +7,16 @@ describe("category extras", () => {
     for (const slug of Object.keys(CATEGORY_EXTRAS)) expect(FALLBACK_CATEGORY_SLUGS).toContain(slug);
   });
 
-  it("shows the GoPro cameras under audio and video too, early in the list", () => {
+  it("shows the cameras and drones under audio and video too, GoPro first", () => {
     const gopro = getLandingPage("gopro-kamere")!;
-    expect(extraProductIdsForCategory("audio-video-oprema")).toEqual(gopro.brandProductIds);
+    const dji = getLandingPage("dji")!;
+    const ids = extraProductIdsForCategory("audio-video-oprema");
+    expect(ids.slice(0, gopro.brandProductIds.length)).toEqual(gopro.brandProductIds);
+    // Every DJI camera and drone, not the power station.
+    for (const id of dji.brandProductIds.slice(0, -1)) expect(ids).toContain(id);
+    expect(ids).toContain("6a8d2c0d-7466-410d-8f4e-779021cf6b67"); // Insta360 X5
+    expect(ids).toContain("3ca30b42-088a-49ba-b5b4-9093da7a50e8"); // Insta360 GO 3
+    expect(new Set(ids).size).toBe(ids.length);
     expect(extrasInsertAt("audio-video-oprema")).toBe(4);
     expect(extraProductIdsForCategory("kamp-outdoor")).toEqual([]);
     expect(extrasInsertAt("kamp-outdoor")).toBeUndefined();
@@ -34,13 +41,13 @@ describe("category extras", () => {
 describe("brand pages on category pages", () => {
   // Brand pages are extra entry points: every category that lists a brand's
   // product links to that brand page, not only the brand page's parent.
-  it("links GoPro and JBL from audio and video", () => {
-    const gopro = getLandingPage("gopro-kamere")!;
+  it("links JBL, GoPro and DJI from audio and video", () => {
     const jbl = getLandingPage("jbl-zvucnici")!;
-    const listed = [...jbl.brandProductIds, ...gopro.brandProductIds];
+    const listed = [...jbl.brandProductIds, ...extraProductIdsForCategory("audio-video-oprema")];
     expect(landingPagesForCategoryListing("audio-video-oprema", listed).map((l) => l.slug)).toEqual([
       "jbl-zvucnici",
       "gopro-kamere",
+      "dji",
     ]);
   });
 
