@@ -126,6 +126,17 @@ export default function KontaktPage() {
             </div>
 
             <div className="bg-white border border-gray-100 rounded-xl p-5">
+              <h2 className="font-display font-bold text-base text-brand-text">Pisani prigovor</h2>
+              <p className="mt-1 text-sm text-brand-muted">
+                Prigovor na uslugu pošaljite e-mailom na{" "}
+                <a href="mailto:info@rentanje.com" className="text-brand-primary underline">info@rentanje.com</a>{" "}
+                ili poštom na List 360 d.o.o., Naserov trg 4, 10000 Zagreb, a možete ga predati i osobno na istoj
+                adresi. Pisani odgovor šaljemo najkasnije u roku od 15 dana od primitka. Za upite o terminu koristite
+                obrazac ili telefon.
+              </p>
+            </div>
+
+            <div className="bg-white border border-gray-100 rounded-xl p-5">
               <p className="text-xs text-brand-muted">
                 <strong className="text-brand-text">List 360 d.o.o.</strong><br />
                 OIB: 30800965664<br />

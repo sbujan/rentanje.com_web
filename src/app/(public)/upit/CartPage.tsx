@@ -497,7 +497,7 @@ export default function CartPage() {
           </button>
 
           <p className="text-xs text-center text-brand-muted">
-            Nakon slanja kontaktirat ćemo vas u roku od 1 radnog dana.
+            Slanje upita je besplatno i ne obvezuje vas. Najam je potvrđen kad vam pisano potvrdimo termin, a javljamo se u roku od 1 radnog dana.
           </p>
 
           <Link

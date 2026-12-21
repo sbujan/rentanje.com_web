@@ -198,7 +198,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
 <tr><td>Snaga</td><td>240 W</td><td>20 W</td></tr>
 <tr><td>Baterija</td><td>Do 18 h, zamjenjiva</td><td>Do 20 h</td></tr>
 <tr><td>Zaštita od vode</td><td>IPX4, otporan na prskanje</td><td>IPX7, može se uroniti do 1 m</td></tr>
-<tr><td>Za koliko ljudi</td><td>Prostor veličine teniskog terena</td><td>15 do 20 osoba na otvorenom</td></tr>
+<tr><td>Za koliko ljudi</td><td>Zabava u dvorištu ili sali</td><td>15 do 20 osoba na otvorenom</td></tr>
 <tr><td>Mikrofon i gitara</td><td>Dva ulaza za mikrofon i ulaz za gitaru</td><td>Ne</td></tr>
 <tr><td>Svjetlosni show</td><td>Da</td><td>Ne</td></tr>
 <tr><td>Prijenos</td><td>Kotači i teleskopska ručka, 16,5 kg</td><td>Stane u ruksak</td></tr>
@@ -207,7 +207,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
 <h3>Koji odabrati</h3>
 <p>Za rođendan, vjenčanje, momačku ili zabavu u dvorištu pogledajte <a href="/najam/jbl-partybox-stage-320-prijenosni-party-zvucnik-s-kotacima">najam zvučnika JBL PartyBox Stage 320</a>. Za plažu, kampiranje i manje društvo dovoljan je <a href="/najam/jbl-charge-3-bluetooth-zvucnik-najam">JBL Charge 3</a>, koji usput puni i mobitel.</p>
 <h2>Karaoke i govori</h2>
-<p><a href="/najam/jbl-bezicni-mikrofoni-par-najam">JBL bežični mikrofoni</a> rade plug and play s JBL PartyBox zvučnicima: prijemnik utaknete u zvučnik i mikrofoni rade. Domet je do 30 metara, a baterija traje oko 20 sati. S JBL Charge 3 mikrofoni ne rade bez posebnog prijemnika, pa za karaoke odaberite PartyBox.</p>
+<p><a href="/najam/jbl-bezicni-mikrofoni-par-najam">JBL bežični mikrofoni</a> rade plug and play s JBL PartyBox zvučnicima: prijemnik utaknete u zvučnik i mikrofoni rade. Domet je do 30 metara, a baterija traje oko 20 sati. Uz JBL Charge 3 mikrofoni nisu podržani u našoj ponudi, pa za karaoke odaberite PartyBox.</p>
 <h2>Stalak i veći prostor</h2>
 <p><a href="/najam/stalak-za-zvucnik-tripod-najam">Stalak za zvučnik</a> podiže zvučnik na visinu od 1,24 do 2,1 m i nosi do 45 kg, pa zvuk bolje pokriva prostor. Za veću salu ili vjenčanje imamo dva PartyBox zvučnika koja se mogu upariti u stereo, a <a href="/paketi/paket-2-zvucnika-2-stalka-jbl-partybox-320">paket dva zvučnika i dva stalka</a> povoljniji je nego zasebno.</p>
 <h2>Kako funkcionira najam</h2>
@@ -231,7 +231,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
       {
         question: "Rade li JBL bežični mikrofoni sa svakim zvučnikom?",
         answer:
-          "JBL bežični mikrofoni rade plug and play s JBL PartyBox serijom. Za druge zvučnike, uključujući JBL Charge 3, potreban je poseban prijemnik koji nije u kompletu.",
+          "JBL bežični mikrofoni rade plug and play s JBL PartyBox serijom. Uz druge zvučnike, uključujući JBL Charge 3, nisu podržani u našoj ponudi.",
       },
       {
         question: "Je li JBL zvučnik vodootporan?",
@@ -275,17 +275,17 @@ export const LANDING_PAGES: LandingPageConfig[] = [
 <tbody>
 <tr><td>DJI Osmo Action 5 Pro</td><td>Akcijska kamera</td><td>Senzor 1/1.3 inča, 4K pri 120 fps, baterija do 4 h, vodootporna do 20 m</td><td>More, sport i putovanja</td></tr>
 <tr><td>DJI Osmo Pocket 3</td><td>Gimbal kamera</td><td>Senzor od 1 inča, 4K pri 120 fps, 3-osni gimbal, rotirajući ekran</td><td>Vlogovi, evente i vertikalni video</td></tr>
-<tr><td>DJI Mini 2 Fly More</td><td>Dron</td><td>249 g, 4K video, 3 baterije za do 93 minute leta, domet do 10 km</td><td>Snimke iz zraka, putovanja, nekretnine i vjenčanja</td></tr>
+<tr><td>DJI Mini 2 Fly More</td><td>Dron</td><td>249 g, 4K video, 3 baterije za do 93 minute leta, prijenos slike do 10 km</td><td>Snimke iz zraka, putovanja, nekretnine i vjenčanja</td></tr>
 <tr><td>DJI Neo Motion Fly More</td><td>Selfie dron</td><td>135 g, polijeće s dlana, naočale Goggles N3, 3 baterije za oko 54 minute leta</td><td>Vlogovi i kreativne snimke</td></tr>
-<tr><td>DJI Power 1000 Mini</td><td>Stanica za napajanje</td><td>1024 Wh, izlaz do 2200 W, AC, USB-C i USB-A priključci</td><td>Evente, kamp i snimanja bez struje</td></tr>
+<tr><td>DJI Power 1000 Mini</td><td>Stanica za napajanje</td><td>1008 Wh, AC izlaz 800 W (do 1000 W), USB-C i USB-A priključci</td><td>Evente, kamp i snimanja bez struje</td></tr>
 </tbody>
 </table>
 <h2>DJI kamere</h2>
 <p><a href="/najam/dji-osmo-action-5-pro-najam">DJI Osmo Action 5 Pro</a> je akcijska kamera za vodu i sport. Vodootporna je do 20 metara bez kućišta, baterija traje do 4 sata, a ima i 64 GB ugrađene memorije. <a href="/najam/dji-osmo-pocket-3-najam">DJI Osmo Pocket 3</a> ima mehanički 3-osni gimbal za mirnu sliku iz ruke i rotirajući ekran koji brzo prebacuje na vertikalni video za TikTok i Reels. Pocket 3 nije vodootporan, pa za more i kišu odaberite Action 5 Pro.</p>
 <h2>DJI dronovi</h2>
-<p><a href="/najam/dji-mini-2-dron-fly-more-najam">DJI Mini 2 Fly More</a> teži 249 g, snima 4K video i dolazi s tri baterije za do 93 minute leta, punjačem, zaštitom za propelere i torbom. <a href="/najam/dji-neo-motion-fly-more-combo-najam">DJI Neo Motion Fly More</a> teži samo 135 g i polijeće s dlana, a u kompletu su naočale DJI Goggles N3, kontroler RC Motion 3 i tri baterije. Propeleri su mu potpuno zatvoreni, pa je siguran i za letenje u zatvorenom. Prije leta provjerite važeća pravila za letenje dronom.</p>
+<p><a href="/najam/dji-mini-2-dron-fly-more-najam">DJI Mini 2 Fly More</a> teži 249 g, snima 4K video i dolazi s tri baterije za do 93 minute leta, punjačem, zaštitom za propelere i torbom. <a href="/najam/dji-neo-motion-fly-more-combo-najam">DJI Neo Motion Fly More</a> teži samo 135 g i polijeće s dlana, a u kompletu su naočale DJI Goggles N3, kontroler RC Motion 3 i tri baterije. Propeleri su mu potpuno zatvoreni, pa je pogodan i za letenje u zatvorenom prostoru. Za oba drona operater se prije prvog leta mora registrirati kod HACZ-a, jer imaju kameru, a letite samo u vidnom polju i izvan zabranjenih zona.</p>
 <h2>Struja bilo gdje</h2>
-<p><a href="/najam/dji-power-1000-mini-stanica-napajanje-powerbank-najam">DJI Power 1000 Mini</a> ima kapacitet 1024 Wh i izlaz do 2200 W, pa napaja laptope, kamere, dronove, projektore i zvučnike na lokacijama bez struje. Od 0 do 80 % puni se za oko 50 minuta.</p>
+<p><a href="/najam/dji-power-1000-mini-stanica-napajanje-powerbank-najam">DJI Power 1000 Mini</a> ima kapacitet 1008 Wh i AC izlaz od 800 W trajno (do 1000 W), pa napaja laptope, kamere, dronove, projektore i zvučnike na lokacijama bez struje. Od 0 do 80 % puni se za oko 58 minuta.</p>
 <h2>Kako funkcionira iznajmljivanje DJI opreme</h2>
 <p>Odaberite datume u kalendaru na stranici proizvoda, dodajte ga u košaricu i pošaljite upit. Odgovaramo u roku od jednog radnog dana. Opremu preuzimate osobno u Zagrebu ili je dostavljamo na adresu u Zagrebu i okolici. Ostale modele pogledajte u kategoriji <a href="/najam/kamere-i-dronovi">kamere i dronovi</a>, a akcijske kamere drugog brenda na stranici <a href="/najam/gopro-kamere">najam GoPro kamere</a>.</p>`,
     faq: [

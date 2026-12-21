@@ -278,7 +278,9 @@ export default function AddToCartCard({ product, availability }: Props) {
                     Početak: <strong>{format(rentalStart, "d. MMM yyyy", { locale: hr })}</strong>
                   </div>
                   <div className="mt-0.5 text-xs text-amber-800">
-                    Kliknite još jednom na datum kraja najma. Za jedan dan kliknite ponovno isti datum.
+                    {product.min_rental_days > 1
+                      ? `Kliknite datum kraja najma, najmanje ${product.min_rental_days} dana od početka.`
+                      : "Kliknite još jednom na datum kraja najma. Za jedan dan kliknite ponovno isti datum."}
                   </div>
                 </div>
               </div>
@@ -305,12 +307,15 @@ export default function AddToCartCard({ product, availability }: Props) {
               </div>
             ) : (
               <p className="text-xs text-brand-muted">
-                Kliknite datum početka, a zatim datum kraja najma. Za najam od jednog dana kliknite isti datum dva puta.
-                {product.min_rental_days > 1 && (
+                {/* The one-day tip only where a one-day rental exists (18
+                    products rent for 3 days minimum). */}
+                {product.min_rental_days > 1 ? (
                   <>
-                    {" "}
-                    Minimalni najam je <strong>{product.min_rental_days} dana</strong>.
+                    Kliknite datum početka, a zatim datum kraja najma. Minimalni najam je{" "}
+                    <strong>{product.min_rental_days} dana</strong>.
                   </>
+                ) : (
+                  "Kliknite datum početka, a zatim datum kraja najma. Za najam od jednog dana kliknite isti datum dva puta."
                 )}
               </p>
             )}

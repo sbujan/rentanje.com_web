@@ -104,6 +104,10 @@ export default function ProductForm({
     if (minDays <= 3 && !form.price_per_3days)
       return "Cijena za 3 dana je obavezna.";
     if (!form.price_per_7days) return "Cijena za 7 dana je obavezna.";
+    // A deposit switched on with no amount shows nowhere on the site, while
+    // the FAQ may still promise one (catalogue audit, 2026-12-21).
+    if (form.requires_deposit && !(parseFloat(form.deposit_amount) > 0))
+      return "Upišite iznos kaucije ili isključite \"Zahtijeva kauciju\".";
     if (form.delivery_available) {
       const fee = parseFloat(form.delivery_fee);
       if (form.delivery_fee.trim() === "" || Number.isNaN(fee) || fee < 0)

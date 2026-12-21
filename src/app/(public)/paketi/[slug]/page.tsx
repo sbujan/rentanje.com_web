@@ -254,7 +254,7 @@ export default async function BundlePage({ params }: Props) {
           {/* Reference price card (when no dates picked) */}
           <div className="mt-6 bg-brand-light rounded-xl p-5">
             <p className="text-xs text-brand-muted uppercase tracking-wider mb-2">
-              Okvirna cijena (7 dana, sve uključeno)
+              Okvirna cijena opreme za 7 dana
             </p>
             <div className="flex items-end justify-between flex-wrap gap-2">
               <div>

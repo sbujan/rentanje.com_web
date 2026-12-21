@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-const UPDATED = "1. siječnja 2025.";
+const UPDATED = "21. prosinca 2026.";
 
 export default function UvjetiKoristenjaPage() {
   return (
@@ -66,7 +66,12 @@ export default function UvjetiKoristenjaPage() {
         </section>
 
         <section>
-          <h2 className="font-display font-bold text-lg">7. Kontakt</h2>
+          <h2 className="font-display font-bold text-lg">7. Pisani prigovor</h2>
+          <p>Prigovor na uslugu možete podnijeti u pisanom obliku: e-mailom na <a href="mailto:info@rentanje.com" className="text-brand-primary underline">info@rentanje.com</a>, poštom na adresu List 360 d.o.o., Naserov trg 4, 10000 Zagreb, ili osobno na istoj adresi. Primitak prigovora potvrđujemo bez odgađanja, a pisani odgovor šaljemo najkasnije u roku od 15 dana od dana primitka.</p>
+        </section>
+
+        <section>
+          <h2 className="font-display font-bold text-lg">8. Kontakt</h2>
           <p>Za sva pitanja u vezi uvjeta korištenja možete nas kontaktirati na <a href="mailto:info@rentanje.com" className="text-brand-primary underline">info@rentanje.com</a> ili na broj <a href={SITE_PHONE_HREF} className="text-brand-primary underline">{SITE_PHONE}</a>.</p>
         </section>
       </div>
